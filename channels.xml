@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <channels>
+  <channel site="tvguide.com" site_id="9233013967" lang="en" logo="https://i.imgur.com/61kIDoC.png" xmltv_id="FXMovieChannel.us">FX Movie</channel>
+  <channel site="tvpassport.com" site_id="fx-movie-channel-hd/8463" lang="en" logo="https://i.imgur.com/61kIDoC.png" xmltv_id="FXMovieChannel.us">FX Movie Channel HD</channel>
+  <channel site="tvguide.com" site_id="9200020594" lang="en" logo="https://i.imgur.com/OngYy1w.png" xmltv_id="MGMPlusMarquee.us">MGM+ Marquee HD</channel>
+  <channel site="tvguide.com" site_id="9233013634" lang="en" logo="https://i.imgur.com/G4A9c8W.png" xmltv_id="MGMPlusHits.us">MGM+ Hits HD</channel>
+  <channel site="tvguide.com" site_id="9200009335" lang="en" logo="https://i.imgur.com/EtfyH6P.png" xmltv_id="MGMHD.us">MGM+ HD</channel>
+  <channel site="tvguide.com" site_id="9200016592" lang="en" logo="https://i.imgur.com/hQVQqXc.png" xmltv_id="ActionMax.us">ActionMax</channel>
+  <channel site="tvpassport.com" site_id="actionmax--eastern-hd/7094" lang="en" logo="https://i.imgur.com/hQVQqXc.png" xmltv_id="ActionMax.us">Cinemax Action - Eastern HD</channel>
+  <channel site="tvguide.com" site_id="9233015766" lang="en" logo="https://i.imgur.com/vYQnsT6.png" xmltv_id="MoreMax.us">MoreMax</channel>
   <channel site="tvguide.com" site_id="9200004879" lang="en" logo="https://i.imgur.com/vricMCL.png" xmltv_id="ShowtimeExtreme.us">SHOWTIME EXTREME</channel>
   <channel site="tvpassport.com" site_id="showtime-extreme--eastern/1615" lang="en" logo="https://i.imgur.com/vricMCL.png" xmltv_id="ShowtimeExtreme.us">Showtime Extreme - Eastern</channel>
   <channel site="tvguide.com" site_id="9233013809" lang="en" logo="https://i.imgur.com/avpIa4H.png" xmltv_id="Starz.us">STARZ</channel>
