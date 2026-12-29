@@ -1,5 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <channels>
+  <channel site="mytelly.co.uk" site_id="1329/sky-cinema-sci-fihorror" lang="en" logo="https://i.imgur.com/hl9ep9p.png" xmltv_id="SkyCinemaSciFiHorror.uk">Sky Cinema Sci-fi/Horror</channel>
+  <channel site="player.ee.co.uk" site_id="http://bds.tv/services/BT_758030_1807_HD" lang="en" logo="https://i.imgur.com/hl9ep9p.png" xmltv_id="SkyCinemaSciFiHorror.uk">Sky Cinema Sci-Fi Horror HD</channel>
+  <channel site="mytelly.co.uk" site_id="1324/sky-cinema-christmas" lang="en" logo="https://i.imgur.com/A7qPora.png" xmltv_id="SkyCinemaDrama.uk">Sky Cinema Christmas</channel>
+  <channel site="mytelly.co.uk" site_id="1445/sky-cinema-christmas-hd" lang="en" logo="https://i.imgur.com/A7qPora.png" xmltv_id="SkyCinemaDrama.uk">Sky Cinema Christmas HD</channel>
+  <channel site="player.ee.co.uk" site_id="http://bds.tv/services/BT_755087_1818_HD" lang="en" logo="https://i.imgur.com/pUDpNId.png" xmltv_id="SkyCinemaThriller.uk">Sky Cinema Thriller HD</channel>
+  <channel site="mytelly.co.uk" site_id="1319/sky-cinema-thriller" lang="en" logo="https://i.imgur.com/pUDpNId.png" xmltv_id="SkyCinemaThriller.uk">Sky Cinema Thriller</channel>
+  <channel site="player.ee.co.uk" site_id="http://bds.tv/services/BT_758026_1002_HD" lang="en" logo="https://i.imgur.com/OTvPSKq.png" xmltv_id="SkyCinemaComedy.uk">Sky Cinema Comedy HD</channel>
+  <channel site="mytelly.co.uk" site_id="1322/sky-cinema-comedy" lang="en" logo="https://i.imgur.com/OTvPSKq.png" xmltv_id="SkyCinemaComedy.uk">Sky Cinema Comedy</channel>
+  <channel site="virgintvgo.virginmedia.com" site_id="1518" lang="en" logo="https://i.imgur.com/ypmIHi7.png" xmltv_id="SkyCinemaGreats.uk">Sky Favourites</channel>
+  <channel site="sky.com" site_id="GB#4015" lang="en" logo="https://i.imgur.com/ypmIHi7.png" xmltv_id="SkyCinemaGreats.uk">Sky Greats HD</channel>
+  <channel site="player.ee.co.uk" site_id="http://bds.tv/services/BT_758027_1001_HD" lang="en" logo="https://i.imgur.com/8DpwInD.png" xmltv_id="SkyCinemaAction.uk">Sky Cinema Action HD</channel>
+  <channel site="mytelly.co.uk" site_id="1328/sky-cinema-action" lang="en" logo="https://i.imgur.com/8DpwInD.png" xmltv_id="SkyCinemaAction.uk">Sky Cinema Action</channel>
+  <channel site="player.ee.co.uk" site_id="http://bds.tv/services/BT_758028_1808_HD" lang="en" logo="https://i.imgur.com/wIxGXay.png" xmltv_id="SkyCinemaFamily.uk">Sky Cinema Family HD</channel>
+  <channel site="mytelly.co.uk" site_id="1323/sky-cinema-family" lang="en" logo="https://i.imgur.com/wIxGXay.png" xmltv_id="SkyCinemaFamily.uk">Sky Cinema Family</channel>
+  <channel site="player.ee.co.uk" site_id="http://bds.tv/services/BT_757355_1409_HD" lang="en" logo="https://i.imgur.com/OuuwIrk.png" xmltv_id="SkyCinemaPremiere.uk">Sky Cinema Premiere HD</channel>
+  <channel site="mytelly.co.uk" site_id="1320/sky-cinema-premiere" lang="en" logo="https://i.imgur.com/OuuwIrk.png" xmltv_id="SkyCinemaPremiere.uk">Sky Cinema Premiere</channel>
   <channel site="tvguide.com" site_id="9233013967" lang="en" logo="https://i.imgur.com/61kIDoC.png" xmltv_id="FXMovieChannel.us">FX Movie</channel>
   <channel site="tvpassport.com" site_id="fx-movie-channel-hd/8463" lang="en" logo="https://i.imgur.com/61kIDoC.png" xmltv_id="FXMovieChannel.us">FX Movie Channel HD</channel>
   <channel site="tvguide.com" site_id="9200020594" lang="en" logo="https://i.imgur.com/OngYy1w.png" xmltv_id="MGMPlusMarquee.us">MGM+ Marquee HD</channel>
