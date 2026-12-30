@@ -1,19 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <channels>
+  <channel site="sky.com" site_id="GB#4017" lang="en" logo="https://i.imgur.com/hl9ep9p.png" xmltv_id="SkyCinemaSciFiHorror.uk">Sky ScFi/HorHD</channel>
   <channel site="mytelly.co.uk" site_id="1329/sky-cinema-sci-fihorror" lang="en" logo="https://i.imgur.com/hl9ep9p.png" xmltv_id="SkyCinemaSciFiHorror.uk">Sky Cinema Sci-fi/Horror</channel>
   <channel site="player.ee.co.uk" site_id="http://bds.tv/services/BT_758030_1807_HD" lang="en" logo="https://i.imgur.com/hl9ep9p.png" xmltv_id="SkyCinemaSciFiHorror.uk">Sky Cinema Sci-Fi Horror HD</channel>
+  <channel site="sky.com" site_id="GB#4016" lang="en" logo="https://i.imgur.com/A7qPora.png" xmltv_id="SkyCinemaDrama.uk">Sky Drama HD</channel>
   <channel site="mytelly.co.uk" site_id="1324/sky-cinema-christmas" lang="en" logo="https://i.imgur.com/A7qPora.png" xmltv_id="SkyCinemaDrama.uk">Sky Cinema Christmas</channel>
   <channel site="mytelly.co.uk" site_id="1445/sky-cinema-christmas-hd" lang="en" logo="https://i.imgur.com/A7qPora.png" xmltv_id="SkyCinemaDrama.uk">Sky Cinema Christmas HD</channel>
+  <channel site="sky.com" site_id="GB#4062" lang="en" logo="https://i.imgur.com/pUDpNId.png" xmltv_id="SkyCinemaThriller.uk">Sky Thriller HD</channel>
   <channel site="player.ee.co.uk" site_id="http://bds.tv/services/BT_755087_1818_HD" lang="en" logo="https://i.imgur.com/pUDpNId.png" xmltv_id="SkyCinemaThriller.uk">Sky Cinema Thriller HD</channel>
   <channel site="mytelly.co.uk" site_id="1319/sky-cinema-thriller" lang="en" logo="https://i.imgur.com/pUDpNId.png" xmltv_id="SkyCinemaThriller.uk">Sky Cinema Thriller</channel>
+  <channel site="sky.com" site_id="GB#4019" lang="en" logo="https://i.imgur.com/OTvPSKq.png" xmltv_id="SkyCinemaComedy.uk">Sky Comedy HD</channel>
   <channel site="player.ee.co.uk" site_id="http://bds.tv/services/BT_758026_1002_HD" lang="en" logo="https://i.imgur.com/OTvPSKq.png" xmltv_id="SkyCinemaComedy.uk">Sky Cinema Comedy HD</channel>
   <channel site="mytelly.co.uk" site_id="1322/sky-cinema-comedy" lang="en" logo="https://i.imgur.com/OTvPSKq.png" xmltv_id="SkyCinemaComedy.uk">Sky Cinema Comedy</channel>
-  <channel site="virgintvgo.virginmedia.com" site_id="1518" lang="en" logo="https://i.imgur.com/ypmIHi7.png" xmltv_id="SkyCinemaGreats.uk">Sky Favourites</channel>
   <channel site="sky.com" site_id="GB#4015" lang="en" logo="https://i.imgur.com/ypmIHi7.png" xmltv_id="SkyCinemaGreats.uk">Sky Greats HD</channel>
+  <channel site="virgintvgo.virginmedia.com" site_id="1518" lang="en" logo="https://i.imgur.com/ypmIHi7.png" xmltv_id="SkyCinemaGreats.uk">Sky Favourites</channel>
+  <channel site="sky.com" site_id="GB#4014" lang="en" logo="https://i.imgur.com/8DpwInD.png" xmltv_id="SkyCinemaAction.uk">Sky Action HD</channel>
   <channel site="player.ee.co.uk" site_id="http://bds.tv/services/BT_758027_1001_HD" lang="en" logo="https://i.imgur.com/8DpwInD.png" xmltv_id="SkyCinemaAction.uk">Sky Cinema Action HD</channel>
   <channel site="mytelly.co.uk" site_id="1328/sky-cinema-action" lang="en" logo="https://i.imgur.com/8DpwInD.png" xmltv_id="SkyCinemaAction.uk">Sky Cinema Action</channel>
+  <channel site="sky.com" site_id="GB#4018" lang="en" logo="https://i.imgur.com/wIxGXay.png" xmltv_id="SkyCinemaFamily.uk">Sky Family HD</channel>
   <channel site="player.ee.co.uk" site_id="http://bds.tv/services/BT_758028_1808_HD" lang="en" logo="https://i.imgur.com/wIxGXay.png" xmltv_id="SkyCinemaFamily.uk">Sky Cinema Family HD</channel>
   <channel site="mytelly.co.uk" site_id="1323/sky-cinema-family" lang="en" logo="https://i.imgur.com/wIxGXay.png" xmltv_id="SkyCinemaFamily.uk">Sky Cinema Family</channel>
+  <channel site="sky.com" site_id="GB#4021" lang="en" logo="https://i.imgur.com/OuuwIrk.png" xmltv_id="SkyCinemaPremiere.uk">SkyPremiereHD</channel>
   <channel site="player.ee.co.uk" site_id="http://bds.tv/services/BT_757355_1409_HD" lang="en" logo="https://i.imgur.com/OuuwIrk.png" xmltv_id="SkyCinemaPremiere.uk">Sky Cinema Premiere HD</channel>
   <channel site="mytelly.co.uk" site_id="1320/sky-cinema-premiere" lang="en" logo="https://i.imgur.com/OuuwIrk.png" xmltv_id="SkyCinemaPremiere.uk">Sky Cinema Premiere</channel>
   <channel site="tvguide.com" site_id="9233013967" lang="en" logo="https://i.imgur.com/61kIDoC.png" xmltv_id="FXMovieChannel.us">FX Movie</channel>
@@ -21,6 +28,7 @@
   <channel site="tvguide.com" site_id="9200020594" lang="en" logo="https://i.imgur.com/OngYy1w.png" xmltv_id="MGMPlusMarquee.us">MGM+ Marquee HD</channel>
   <channel site="tvguide.com" site_id="9233013634" lang="en" logo="https://i.imgur.com/G4A9c8W.png" xmltv_id="MGMPlusHits.us">MGM+ Hits HD</channel>
   <channel site="tvguide.com" site_id="9200009335" lang="en" logo="https://i.imgur.com/EtfyH6P.png" xmltv_id="MGMHD.us">MGM+ HD</channel>
+  <channel site="tvpassport.com" site_id="mgm-hd-usa/6107" lang="en" logo="https://i.imgur.com/EtfyH6P.png" xmltv_id="MGMHD.us">MGM HD (USA)</channel>
   <channel site="tvguide.com" site_id="9200016592" lang="en" logo="https://i.imgur.com/hQVQqXc.png" xmltv_id="ActionMax.us">ActionMax</channel>
   <channel site="tvpassport.com" site_id="actionmax--eastern-hd/7094" lang="en" logo="https://i.imgur.com/hQVQqXc.png" xmltv_id="ActionMax.us">Cinemax Action - Eastern HD</channel>
   <channel site="tvguide.com" site_id="9233015766" lang="en" logo="https://i.imgur.com/vYQnsT6.png" xmltv_id="MoreMax.us">MoreMax</channel>
@@ -32,6 +40,7 @@
   <channel site="tvpassport.com" site_id="starz-encore-family--eastern/2128" lang="en" logo="https://i.imgur.com/jFS9jYJ.png" xmltv_id="StarzKidsFamily.us">Starz Encore Family - Eastern</channel>
   <channel site="tvguide.com" site_id="9233003805" lang="en" logo="https://i.imgur.com/ktdBTe0.png" xmltv_id="ShowtimeShowcase.us">SHOWTIME SHOWCASE</channel>
   <channel site="tvguide.com" site_id="9200018514" lang="en" logo="https://i.imgur.com/zYdXlSp.png" xmltv_id="CBS.us">CBS National</channel>
+  <channel site="tvpassport.com" site_id="cbs--eastern/1225" lang="en" logo="https://i.imgur.com/zYdXlSp.png" xmltv_id="CBS.us">CBS - Eastern</channel>
   <channel site="tvpassport.com" site_id="nbc--network-eastern/1227" lang="en" logo="https://i.imgur.com/8UcBIGu.png" xmltv_id="NBC.us">NBC - Network Eastern</channel>
   <channel site="tvguide.com" site_id="9233009876" lang="en" logo="https://i.imgur.com/8UcBIGu.png" xmltv_id="NBC.us">NBC National</channel>
   <channel site="tvguide.com" site_id="9233011832" lang="en" logo="https://i.imgur.com/0XTqbAS.png" xmltv_id="AMC.us">AMC</channel>
@@ -48,6 +57,7 @@
   <channel site="tvpassport.com" site_id="showtime-next--eastern/2272" lang="en" logo="https://i.imgur.com/iAWDR7I.png" xmltv_id="ShowtimeNext.us">Showtime Next - Eastern</channel>
   <channel site="ontvtonight.com" site_id="us#69049896/showtime-familyzone-east" lang="en" logo="https://i.imgur.com/u79dVwp.png" xmltv_id="ShowtimeFamilyZone.us">Showtime FamilyZone (East)</channel>
   <channel site="tvguide.com" site_id="9200000968" lang="en" logo="https://i.imgur.com/u79dVwp.png" xmltv_id="ShowtimeFamilyZone.us">SHOWTIME FAMILY ZONE</channel>
+  <channel site="tvpassport.com" site_id="showtime-family-zone--eastern/1956" lang="en" logo="https://i.imgur.com/u79dVwp.png" xmltv_id="ShowtimeFamilyZone.us">Showtime Family Zone - Eastern</channel>
   <channel site="tvguide.com" site_id="9200016599" lang="en" logo="https://i.imgur.com/brInuuu.png" xmltv_id="Showtime.us">Paramount+ with Showtime</channel>
   <channel site="tvguide.com" site_id="9233009829" lang="en" logo="https://i.imgur.com/01ndyxy.png" xmltv_id="Cinemax.us">Cinemax</channel>
   <channel site="tvpassport.com" site_id="cinemax--eastern-feed/632" lang="en" logo="https://i.imgur.com/01ndyxy.png" xmltv_id="Cinemax.us">Cinemax - Eastern Feed</channel>
@@ -57,10 +67,12 @@
   <channel site="tvpassport.com" site_id="hbo-2--eastern-feed-hd/6313" lang="en" logo="https://i.imgur.com/5aAyZ2A.png" xmltv_id="HBO2.us">HBO Hits - Eastern Feed HD</channel>
   <channel site="ontvtonight.com" site_id="us#69046988/hbo-east" lang="en" logo="https://i.imgur.com/cWH5N5y.png" xmltv_id="HBO.us">HBO (East)</channel>
   <channel site="tvguide.com" site_id="9200004886" lang="en" logo="https://i.imgur.com/cWH5N5y.png" xmltv_id="HBO.us">HBO</channel>
+  <channel site="tvpassport.com" site_id="hbo--eastern-feed/614" lang="en" logo="https://i.imgur.com/cWH5N5y.png" xmltv_id="HBO.us">HBO - Eastern Feed</channel>
   <channel site="tvguide.com" site_id="9200009884" lang="en" logo="https://i.imgur.com/POpmsmB.png" xmltv_id="FoxSports2.us">FOX Sports 2</channel>
   <channel site="tvguide.com" site_id="9233008440" lang="en" logo="https://i.imgur.com/3plUIE1.png" xmltv_id="FoxSports1.us">FOX Sports 1</channel>
   <channel site="ontvtonight.com" site_id="us#69047142/espn2" lang="en" logo="https://i.imgur.com/f9M6ThA.png" xmltv_id="ESPN2.us">ESPN2</channel>
   <channel site="tvguide.com" site_id="9200012351" lang="en" logo="https://i.imgur.com/f9M6ThA.png" xmltv_id="ESPN2.us">ESPN2</channel>
+  <channel site="tvpassport.com" site_id="espn2/650" lang="en" logo="https://i.imgur.com/f9M6ThA.png" xmltv_id="ESPN2.us">ESPN2</channel>
   <channel site="tvguide.com" site_id="9200006937" lang="en" logo="https://i.imgur.com/ZOtociB.png" xmltv_id="ESPN.us">ESPN</channel>
   <channel site="tvpassport.com" site_id="espn-hd/3036" lang="en" logo="https://i.imgur.com/ZOtociB.png" xmltv_id="ESPN.us">ESPN HD</channel>
   <channel site="tvguide.com" site_id="9233013812" lang="en" logo="https://i.imgur.com/2BI50R6.png" xmltv_id="CNN.us">CNN</channel>
