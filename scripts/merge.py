@@ -47,12 +47,56 @@ def base_id(xmltv_id):
     return xmltv_id.strip()
 
 
+# During the grab every source gets its own id ("HBO.us~src3" = 4th source of HBO.us in
+# channels.xml). Otherwise the grabber files all feeds of one site under the same id and
+# e.g. HBO East + HBO West programmes end up mixed in one channel.
+SEP = "~src"
+OTHER_FEED = re.compile(r"\b(west|pacific|mountain|central)\b", re.I)
+
+
+def split_id(cid):
+    if SEP in cid:
+        real, _, n = cid.rpartition(SEP)
+        if n.isdigit():
+            return real, int(n)
+    return cid, None
+
+
+def read_channels(path):
+    """[(xmltv_id, site, name, n-th source of that id)] in file order"""
+    out, count = [], {}
+    if path and os.path.exists(path):
+        for el in ET.parse(path).getroot().iter("channel"):
+            cid = el.get("xmltv_id", "")
+            n = count.get(cid, 0)
+            count[cid] = n + 1
+            out.append((cid, el.get("site"), (el.text or "").strip(), n))
+    return out
+
+
+def prepare(channels, out_path):
+    """Write a copy of channels.xml where every source has its own xmltv_id."""
+    text = open(channels, encoding="utf-8").read()
+    count = {}
+
+    def sub(m):
+        cid = m.group(1)
+        n = count.get(cid, 0)
+        count[cid] = n + 1
+        return f'xmltv_id="{cid}{SEP}{n}"' if cid else m.group(0)
+
+    text = re.sub(r'xmltv_id="([^"]*)"', sub, text)
+    with open(out_path, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    print(f"{sum(count.values())} sources of {len(count)} channels -> {out_path}")
+
+
 def load_guide(path):
     site = os.path.basename(path).replace(".xml", "")
     channels, programmes = {}, {}
     for _, el in ET.iterparse(path, events=("end",)):
         if el.tag == "channel":
-            cid = base_id(el.get("id", ""))
+            cid = split_id(base_id(el.get("id", "")))[0]
             if cid:
                 channels.setdefault(cid, {"names": [], "icon": None, "url": None})
                 for dn in el.findall("display-name"):
@@ -63,20 +107,99 @@ def load_guide(path):
                     channels[cid]["icon"] = icon.get("src")
             el.clear()
         elif el.tag == "programme":
-            cid = base_id(el.get("channel", ""))
+            key = base_id(el.get("channel", ""))
+            cid = split_id(key)[0]
             el.set("channel", cid)
-            # <image> is a recent XMLTV addition that older players/parsers
-            # don't know; <icon> already carries the picture, so drop it.
-            for img in el.findall("image"):
+            # Programme pictures: players read <icon src>. Some sites (tvpassport.com ...)
+            # only send the newer <image> tag, so its picture becomes the <icon>.
+            imgs = el.findall("image")
+            if el.find("icon") is None:
+                url = next((i.text.strip() for i in imgs if usable_image(i.text)), None)
+                if url:
+                    set_icon(el, url)
+            for img in imgs:
                 el.remove(img)
-            programmes.setdefault(cid, []).append(ET.tostring(el, encoding="unicode").strip())
-            # keep start/stop for scoring
-            programmes[cid][-1] = (el.get("start"), el.get("stop"), programmes[cid][-1])
+            for ic in el.findall("icon"):
+                if not usable_image(ic.get("src")):
+                    el.remove(ic)
+            # keyed by the grab id (may carry ~srcN); start/stop kept for scoring
+            programmes.setdefault(key, []).append(
+                (el.get("start"), el.get("stop"), ET.tostring(el, encoding="unicode").strip()))
             el.clear()
     return site, channels, programmes
 
 
-def coverage_hours(progs, now, max_len_h=12):
+# XMLTV element order inside <programme>; <icon> goes before the first of these
+AFTER_ICON = ("url", "country", "episode-num", "video", "audio", "previously-shown", "premiere",
+              "last-chance", "new", "subtitles", "rating", "star-rating", "review", "image")
+
+
+def usable_image(url):
+    """real picture URL? (tvpassport.com sends its bare image folder when a show has no picture)"""
+    url = (url or "").strip()
+    return url.startswith(("http://", "https://")) and not url.endswith("/")
+
+
+def set_icon(el, url):
+    icon = ET.Element("icon", {"src": url})
+    idx = next((i for i, ch in enumerate(list(el)) if ch.tag in AFTER_ICON), len(el))
+    el.insert(idx, icon)
+
+
+TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.S)
+ICON_RE = re.compile(r'<icon src="([^"]+)"')
+
+
+def title_key(xml):
+    m = TITLE_RE.search(xml)
+    t = m.group(1) if m else ""
+    t = t.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">").replace("&apos;", "'").replace("&quot;", '"')
+    t = re.sub(r"\(\d{4}\)\s*$", "", t)                 # "Pitch Perfect 3 (2017)" == "Pitch Perfect 3"
+    return re.sub(r"[^a-z0-9]", "", t.lower())
+
+
+def borrow_images(progs, others, tolerance_min=15):
+    """Programmes without a picture take one from another source of the same channel:
+    same title, starting within +-tolerance minutes."""
+    pool = {}
+    for _, plist in others:
+        for st, _, xml in plist:
+            m = ICON_RE.search(xml)
+            if not m:
+                continue
+            try:
+                t = parse_time(st)
+            except Exception:
+                continue
+            k = title_key(xml)
+            if k:
+                pool.setdefault(k, []).append((t, m.group(1)))
+    if not pool:
+        return progs, 0
+    out, n = [], 0
+    for st, sp, xml in progs:
+        if "<icon " not in xml:
+            k = title_key(xml)
+            cands = pool.get(k)
+            if not cands:   # titles that differ a bit: "SportsCenter" vs "SportsCenter with SVP"
+                cands = [c for pk, v in pool.items() if len(pk) >= 6 and len(k) >= 6
+                         and (pk.startswith(k) or k.startswith(pk)) for c in v]
+            try:
+                t = parse_time(st)
+            except Exception:
+                t = None
+            if t and cands:
+                best = min(cands, key=lambda c: abs((c[0] - t).total_seconds()))
+                if abs((best[0] - t).total_seconds()) <= tolerance_min * 60:
+                    el = ET.fromstring(xml)
+                    set_icon(el, best[1].replace("&amp;", "&"))
+                    xml = ET.tostring(el, encoding="unicode").strip()
+                    n += 1
+        out.append((st, sp, xml))
+    return out, n
+
+
+def coverage_hours(progs, now, max_len_h=12, horizon_h=None):
     """Hours of guide from now on, counting overlaps only once and ignoring
     the bogus multi-day "programmes" some sources emit."""
     spans = []
@@ -86,6 +209,8 @@ def coverage_hours(progs, now, max_len_h=12):
         except Exception:
             continue
         a = max(a, now)
+        if horizon_h is not None:
+            b = min(b, now + timedelta(hours=horizon_h))
         if b <= a:
             continue
         spans.append((a.timestamp(), min(b.timestamp(), a.timestamp() + max_len_h * 3600)))
@@ -160,6 +285,31 @@ def db_logo(db, ids):
     return None
 
 
+def fill_gaps(primary, others, max_len_h=12):
+    """Add programmes from other sources only where the primary source has nothing."""
+    spans = []
+    for st, sp, _ in primary:
+        try:
+            spans.append((parse_time(st), parse_time(sp)))
+        except Exception:
+            pass
+    out, added = list(primary), {}
+    for site, progs in others:
+        for p in progs:
+            try:
+                a, b = parse_time(p[0]), parse_time(p[1])
+            except Exception:
+                continue
+            if b <= a or (b - a).total_seconds() > max_len_h * 3600:
+                continue
+            if any(a < e and b > s for s, e in spans):
+                continue
+            spans.append((a, b))
+            out.append(p)
+            added[site] = added.get(site, 0) + 1
+    return out, added
+
+
 def dedupe(progs):
     """Sort by start time and drop programmes that start at the same time as the previous one."""
     out, seen = [], set()
@@ -180,6 +330,12 @@ def main():
                     help="channels.xml - the order of sources per channel there = preference order")
     ap.add_argument("--only-aliased", action="store_true",
                     help="only output channels that appear in aliases.json")
+    ap.add_argument("--prepare", metavar="OUT",
+                    help="only write a copy of --channels with one id per source (for the grabber) and exit")
+    ap.add_argument("--compare-hours", type=float, default=24,
+                    help="sources are compared on how much of the next N hours they cover (default 24)")
+    ap.add_argument("--keep-feed-order", action="store_true",
+                    help="don't move West/Pacific/Mountain/Central feeds behind the other sources")
     ap.add_argument("--past-hours", type=float, default=-1,
                     help="drop programmes that ended more than this many hours ago (-1 = keep all)")
     ap.add_argument("--min-channels", type=int, default=0,
@@ -191,6 +347,10 @@ def main():
                     help="...but never ask for more than this %% of the channels in channels.xml, "
                          "so a short hand-picked list doesn't trip the check (default 60)")
     args = ap.parse_args()
+
+    if args.prepare:
+        prepare(args.channels, args.prepare)
+        return
 
     now = datetime.now(timezone.utc)
     files = sorted(glob.glob(os.path.join(args.input, "*.xml")))
@@ -205,49 +365,69 @@ def main():
         with open(args.aliases, encoding="utf-8") as fh:
             aliases = {k: v for k, v in json.load(fh).items() if not k.startswith("_")}
 
-    all_ids = []
-    for _, chans, progs in sources:
-        for cid in list(chans) + list(progs):
-            if cid not in all_ids:
-                all_ids.append(cid)
+    chan_rows = read_channels(args.channels)
+    pref, chosen_logo, src_info = {}, {}, {}
+    for cid, site, name, n in chan_rows:
+        pref.setdefault(cid, []).append(site)
+        src_info[(cid, n)] = (site, name)
+    if os.path.exists(args.channels):
+        for el in ET.parse(args.channels).getroot().iter("channel"):
+            if el.get("logo"):
+                chosen_logo.setdefault(el.get("xmltv_id", ""), el.get("logo"))
+
+    # candidates per real channel id: (rank, site, label, programmes)
+    cands, all_ids = {}, []
+    for site, chans, progs in sources:
+        for key in list(chans) + list(progs):
+            real = split_id(key)[0]
+            if real not in all_ids:
+                all_ids.append(real)
+        for key, p in progs.items():
+            real, n = split_id(key)
+            if n is not None:
+                s_site, name = src_info.get((real, n), (site, ""))
+                rank = n
+            else:  # guide grabbed from a plain channels.xml: rank by site order
+                order = pref.get(real, [])
+                name = ""
+                rank = order.index(site) if site in order else 50 + (PRIORITY.index(site) if site in PRIORITY else 49)
+            if not args.keep_feed_order and OTHER_FEED.search(name):
+                rank += 1000   # e.g. "HBO (West)" - only used when there is no East/main feed
+            label = site + (f"#{n + 1}" if n is not None else "")
+            cands.setdefault(real, []).append((rank, site, label, p, name))
     if args.only_aliased:
         all_ids = [c for c in all_ids if c in aliases]
 
-    # per-channel preference: order of the sources in channels.xml (first = preferred)
-    pref, chosen_logo = {}, {}
-    if os.path.exists(args.channels):
-        for el in ET.parse(args.channels).getroot().iter("channel"):
-            pref.setdefault(el.get("xmltv_id", ""), []).append(el.get("site"))
-            if el.get("logo"):
-                chosen_logo.setdefault(el.get("xmltv_id", ""), el.get("logo"))
     logo_db = load_logo_db(args.logos)
     src_ids = {}
     if logo_db and os.path.exists(args.channels):
         sites_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(args.logos))), "sites")
         src_ids = source_ids(args.channels, sites_dir)
 
-    def ordered(cid):
-        order = pref.get(cid)
-        if not order:
-            return sources
-        return sorted(sources, key=lambda s: order.index(s[0]) if s[0] in order else 99)
-
     chosen, report = {}, []
     for cid in all_ids:
-        best = None
-        for site, chans, progs in ordered(cid):
-            p = progs.get(cid, [])
-            if not p:
-                continue
-            hours = coverage_hours(p, now)
-            if best is None or hours > best[1] + 1:  # needs >1h more to beat a preferred source
-                best = (site, hours, p)
-        if best and best[1] > 0:
-            chosen[cid] = best
-            report.append(f"{cid:40s} {best[0]:12s} {best[1]:6.1f}h")
-        else:
+        cl = sorted(cands.get(cid, []), key=lambda c: c[0])
+        scored = [(c, coverage_hours(c[3], now, horizon_h=args.compare_hours)) for c in cl]
+        scored = [(c, h) for c, h in scored if h > 0]
+        if not scored:
             report.append(f"{cid:40s} {'-- NO DATA --':12s}")
-
+            continue
+        top = max(h for _, h in scored)
+        # the preferred source wins unless another one covers >1h more of the next hours
+        best, hours = next((c, h) for c, h in scored if h >= top - 1)
+        main_feeds = [c for c, _ in scored if c[0] < 1000]
+        # gaps are filled from the other sources (never from a West feed when an East one exists)
+        others = [(c[2], c[3]) for c, _ in scored
+                  if c is not best and (c[0] < 1000 or not main_feeds)]
+        progs, added = fill_gaps(dedupe(best[3]), others)
+        # pictures from any other source of this channel (also West feeds: same shows)
+        progs, borrowed = borrow_images(progs, [(c[2], c[3]) for c, _ in scored if c is not best])
+        n_img = sum(1 for p in progs if "<icon " in p[2])
+        total = coverage_hours(progs, now)
+        chosen[cid] = (best[2], total, progs)
+        extra = ("  +" + ", ".join(f"{n} from {s}" for s, n in added.items())) if added else ""
+        extra += f"  img {n_img}/{len(progs)}" + (f" ({borrowed} borrowed)" if borrowed else "")
+        report.append(f"{cid:40s} {best[2]:16s} {total:6.1f}h{extra}")
     # The safety minimum scales with the size of your channel list:
     # min(MIN_CHANNELS, min-percent of the channels you picked)
     wanted = sorted(c for c in set(pref) if c) if pref else all_ids
