@@ -34,7 +34,9 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Get the latest iptv-org/epg grabber (site fixes arrive automatically)
-        run: git clone --depth 1 -b master https://github.com/iptv-org/epg.git grabber
+        run: |
+          git clone --depth 1 -b master https://github.com/iptv-org/epg.git grabber
+          python3 scripts/patch_grabber.py grabber   # e.g. programme pictures for tvguide.com
 
       - uses: actions/setup-node@v7
         with:
@@ -47,8 +49,10 @@ jobs:
       - name: Grab guides from MEO, NOS, Vodafone, RTP, SPORT TV, TVI, SIC
         working-directory: grabber
         run: |
+          # every source gets its own id while grabbing, so feeds (e.g. HBO East / West) never mix
+          python3 ../scripts/merge.py --prepare ../grab-channels.xml --channels ../channels.xml
           npm run grab --- \
-            --channels=../channels.xml \
+            --channels=../grab-channels.xml \
             --output=../guides/{site}.xml \
             --days=$DAYS \
             --maxConnections=10 \
