@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <channels>
+  <channel site="tvguide.com" site_id="9200006981" lang="en" logo="https://i.imgur.com/fOjuWvs.png" xmltv_id="HBOComedy.us">HBO Comedy</channel>
+  <channel site="tvpassport.com" site_id="hbo-comedy--east/629" lang="en" logo="https://i.imgur.com/fOjuWvs.png" xmltv_id="HBOComedy.us">HBO Comedy - East</channel>
   <channel site="sky.com" site_id="GB#4017" lang="en" logo="https://i.imgur.com/hl9ep9p.png" xmltv_id="SkyCinemaSciFiHorror.uk">Sky ScFi/HorHD</channel>
   <channel site="mytelly.co.uk" site_id="1329/sky-cinema-sci-fihorror" lang="en" logo="https://i.imgur.com/hl9ep9p.png" xmltv_id="SkyCinemaSciFiHorror.uk">Sky Cinema Sci-fi/Horror</channel>
   <channel site="player.ee.co.uk" site_id="http://bds.tv/services/BT_758030_1807_HD" lang="en" logo="https://i.imgur.com/hl9ep9p.png" xmltv_id="SkyCinemaSciFiHorror.uk">Sky Cinema Sci-Fi Horror HD</channel>
@@ -61,8 +63,6 @@
   <channel site="tvguide.com" site_id="9200016599" lang="en" logo="https://i.imgur.com/brInuuu.png" xmltv_id="Showtime.us">Paramount+ with Showtime</channel>
   <channel site="tvguide.com" site_id="9233009829" lang="en" logo="https://i.imgur.com/01ndyxy.png" xmltv_id="Cinemax.us">Cinemax</channel>
   <channel site="tvpassport.com" site_id="cinemax--eastern-feed/632" lang="en" logo="https://i.imgur.com/01ndyxy.png" xmltv_id="Cinemax.us">Cinemax - Eastern Feed</channel>
-  <channel site="tvpassport.com" site_id="hbo-comedy--pacific/2593" lang="en" logo="https://i.imgur.com/fOjuWvs.png" xmltv_id="HBOComedy.us">HBO Comedy - Pacific</channel>
-  <channel site="tvpassport.com" site_id="hbo-comedy-hd--pacific/8469" lang="en" logo="https://i.imgur.com/fOjuWvs.png" xmltv_id="HBOComedy.us">HBO Comedy HD - Pacific</channel>
   <channel site="tvguide.com" site_id="9233003524" lang="en" logo="https://i.imgur.com/5aAyZ2A.png" xmltv_id="HBO2.us">HBO 2</channel>
   <channel site="tvpassport.com" site_id="hbo-2--eastern-feed-hd/6313" lang="en" logo="https://i.imgur.com/5aAyZ2A.png" xmltv_id="HBO2.us">HBO Hits - Eastern Feed HD</channel>
   <channel site="ontvtonight.com" site_id="us#69046988/hbo-east" lang="en" logo="https://i.imgur.com/cWH5N5y.png" xmltv_id="HBO.us">HBO (East)</channel>
