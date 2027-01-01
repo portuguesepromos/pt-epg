@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <channels>
+  <channel site="tvguide.com" site_id="9200006977" lang="en" logo="https://i.imgur.com/eE9FzEP.png" xmltv_id="StarzKidsFamily.us">STARZ Kids &amp; Family</channel>
+  <channel site="tvpassport.com" site_id="starz-kids--family--eastern/1194" lang="en" logo="https://i.imgur.com/eE9FzEP.png" xmltv_id="StarzKidsFamily.us">Starz Kids &amp; Family - Eastern</channel>
   <channel site="tvguide.com" site_id="9200006981" lang="en" logo="https://i.imgur.com/fOjuWvs.png" xmltv_id="HBOComedy.us">HBO Comedy</channel>
   <channel site="tvpassport.com" site_id="hbo-comedy--east/629" lang="en" logo="https://i.imgur.com/fOjuWvs.png" xmltv_id="HBOComedy.us">HBO Comedy - East</channel>
   <channel site="sky.com" site_id="GB#4017" lang="en" logo="https://i.imgur.com/hl9ep9p.png" xmltv_id="SkyCinemaSciFiHorror.uk">Sky ScFi/HorHD</channel>
@@ -38,8 +40,6 @@
   <channel site="tvpassport.com" site_id="showtime-extreme--eastern/1615" lang="en" logo="https://i.imgur.com/vricMCL.png" xmltv_id="ShowtimeExtreme.us">Showtime Extreme - Eastern</channel>
   <channel site="tvguide.com" site_id="9233013809" lang="en" logo="https://i.imgur.com/avpIa4H.png" xmltv_id="Starz.us">STARZ</channel>
   <channel site="tvpassport.com" site_id="starz-hd--eastern/3388" lang="en" logo="https://i.imgur.com/avpIa4H.png" xmltv_id="Starz.us">Starz HD - Eastern</channel>
-  <channel site="tvguide.com" site_id="9200011867" lang="en" logo="https://i.imgur.com/jFS9jYJ.png" xmltv_id="StarzKidsFamily.us">STARZ ENCORE Family</channel>
-  <channel site="tvpassport.com" site_id="starz-encore-family--eastern/2128" lang="en" logo="https://i.imgur.com/jFS9jYJ.png" xmltv_id="StarzKidsFamily.us">Starz Encore Family - Eastern</channel>
   <channel site="tvguide.com" site_id="9233003805" lang="en" logo="https://i.imgur.com/ktdBTe0.png" xmltv_id="ShowtimeShowcase.us">SHOWTIME SHOWCASE</channel>
   <channel site="tvguide.com" site_id="9200018514" lang="en" logo="https://i.imgur.com/zYdXlSp.png" xmltv_id="CBS.us">CBS National</channel>
   <channel site="tvpassport.com" site_id="cbs--eastern/1225" lang="en" logo="https://i.imgur.com/zYdXlSp.png" xmltv_id="CBS.us">CBS - Eastern</channel>
